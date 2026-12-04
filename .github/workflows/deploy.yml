@@ -34,6 +34,10 @@ jobs:
 
       - name: Build
         run: yarn run build
+        env:
+          NEXT_PUBLIC_GITHUB_URL: ${{ vars.NEXT_PUBLIC_GITHUB_URL }}
+          NEXT_PUBLIC_LINKEDIN_URL: ${{ vars.NEXT_PUBLIC_LINKEDIN_URL }}
+          NEXT_PUBLIC_EMAIL: ${{ vars.NEXT_PUBLIC_EMAIL }}
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4

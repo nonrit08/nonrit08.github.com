@@ -1,115 +1,94 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faUser, faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faEnvelope, faUser } from '@fortawesome/free-solid-svg-icons'
 import { faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons'
-import TechStack from './TechStack'
+import { useLang } from '@/context/LanguageContext'
+import { contact, photo } from '@/data/profile'
 
-const membershipMessages: Record<'silver' | 'gold', string> = {
-  silver: 'Thank you for being a Silver member. Enjoy your special benefits.',
-  gold: 'Welcome, Gold member! You have full premium access and exclusive perks.',
-}
+const iconClass =
+  'p-3 text-foreground-secondary hover:text-accent transition-colors'
 
 export default function Hero() {
-  const [membershipStatus, setMembershipStatus] = useState<'silver' | 'gold' | null>(null)
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const status = window.localStorage.getItem('membership-status')
-    if (status === 'silver' || status === 'gold') {
-      setMembershipStatus(status)
-    } else {
-      setMembershipStatus(null)
-    }
-  }, [])
+  const { t } = useLang()
+  const [photoFailed, setPhotoFailed] = useState(false)
 
   return (
-    <>
-      {/* ===== SECTION 1: Introduction ===== */}
-      <section 
-        id="hero" 
-        className="min-h-[70vh] flex items-center justify-center py-12 sm:py-0 bg-gradient-to-br from-gradient-from via-gradient-via to-gradient-to"
-      >
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-8 md:gap-16">
-            
-            {/* Left Side - Avatar & Social Links */}
-            <div className="flex flex-col items-center gap-4 sm:gap-6">
-              {/* Avatar */}
-              <div className="w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full bg-card/50 border-2 border-border flex items-center justify-center text-foreground-muted">
-                <FontAwesomeIcon icon={faUser} className="text-4xl sm:text-5xl md:text-6xl" />
-              </div>
-              
-              {/* Social Links */}
-              <div className="flex gap-4">
-                <a 
-                  href="https://linkedin.com/in/yourprofile" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-3 bg-card/50 border border-border rounded-full text-foreground-secondary hover:text-accent hover:border-accent hover:bg-card transition-all"
-                  aria-label="LinkedIn"
-                >
-                  <FontAwesomeIcon icon={faLinkedin} className="text-xl" />
-                </a>
-                <a 
-                  href="mailto:your@email.com"
-                  className="p-3 bg-card/50 border border-border rounded-full text-foreground-secondary hover:text-accent hover:border-accent hover:bg-card transition-all"
-                  aria-label="Email"
-                >
-                  <FontAwesomeIcon icon={faEnvelope} className="text-xl" />
-                </a>
-                <a 
-                  href="https://github.com/yourusername" 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="p-3 bg-card/50 border border-border rounded-full text-foreground-secondary hover:text-accent hover:border-accent hover:bg-card transition-all"
-                  aria-label="GitHub"
-                >
-                  <FontAwesomeIcon icon={faGithub} className="text-xl" />
-                </a>
-              </div>
-            </div>
+    <section
+      id="hero"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-20 bg-gradient-to-br from-gradient-from via-gradient-via to-gradient-to"
+    >
+      <div className="container mx-auto px-4 max-w-5xl flex flex-col items-center gap-8 md:flex-row-reverse md:items-center md:justify-between md:gap-12">
+        {/* Profile photo: วางไฟล์ที่ public/images/profile.jpg */}
+        <div className="shrink-0 w-40 h-40 sm:w-48 sm:h-48 md:w-60 md:h-60 rounded-full overflow-hidden border-2 border-border bg-card/50 flex items-center justify-center text-foreground-muted">
+          {photoFailed ? (
+            <FontAwesomeIcon icon={faUser} className="text-6xl" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={photo}
+              alt="Nonrit Srinawakul"
+              width={240}
+              height={240}
+              className="w-full h-full object-cover"
+              onError={() => setPhotoFailed(true)}
+            />
+          )}
+        </div>
 
-            {/* Right Side - Info */}
-            <div className="text-center md:text-left max-w-md">
-              {/* Greeting */}
-              {/* <p className="text-foreground-secondary text-base sm:text-lg mb-2">สวัสดี</p> */}
-              
-              {/* Name */}
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-3">
-                <span className="text-accent">Nonrit Srinawakul</span>
-              </h1>
-              
-              {/* Divider */}
-              <div className="w-16 h-1 bg-accent mx-auto md:mx-0 mb-4 rounded-full"></div>
-              
-              {/* Description */}
-              <p className="text-foreground-secondary leading-relaxed">
-                Web developer with 6 years of experience specializing in full-stack development.
-              </p>
+        <div className="text-center md:text-left">
+        <p className="text-accent font-medium mb-2">{t.hero.role}</p>
+        <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-foreground mb-4">
+          Nonrit Srinawakul
+        </h1>
+        <p className="text-lg sm:text-xl text-foreground-secondary max-w-2xl leading-relaxed mb-6 mx-auto md:mx-0">
+          {t.hero.tagline}
+        </p>
 
-              {/* Membership messages shown when membership-status matches */}
-              <div id="extra-content" className="mt-4 space-y-3"></div>
-            </div>
+        <ul className="flex flex-wrap justify-center md:justify-start gap-2 mb-8">
+          {t.hero.stats.map((s) => (
+            <li key={s} className="px-3 py-1 rounded-full border border-border bg-card/50 text-sm text-foreground-secondary">
+              {s}
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
+          <a
+            href="#experience"
+            className="px-5 py-2.5 rounded-full bg-accent text-background font-semibold hover:bg-accent-light transition-colors"
+          >
+            {t.hero.ctaPrimary}
+          </a>
+          {contact.email && (
+            <a
+              href={`mailto:${contact.email}`}
+              className="px-5 py-2.5 rounded-full border border-accent text-accent hover:bg-card transition-colors"
+            >
+              {t.hero.ctaSecondary}
+            </a>
+          )}
+          <div className="flex ml-1">
+            {contact.github && (
+              <a href={contact.github} target="_blank" rel="noopener noreferrer" className={iconClass} aria-label="GitHub">
+                <FontAwesomeIcon icon={faGithub} className="text-xl" />
+              </a>
+            )}
+            {contact.linkedin && (
+              <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={iconClass} aria-label="LinkedIn">
+                <FontAwesomeIcon icon={faLinkedin} className="text-xl" />
+              </a>
+            )}
+            {contact.email && (
+              <a href={`mailto:${contact.email}`} className={iconClass} aria-label="Email">
+                <FontAwesomeIcon icon={faEnvelope} className="text-xl" />
+              </a>
+            )}
           </div>
         </div>
-      </section>
-
-      {/* ===== SECTION 2: Tech Stack ===== */}
-      <section 
-        id="tech-stack" 
-        className="min-h-[30vh] flex items-center justify-center py-12 sm:py-16 bg-background"
-      >
-        <div className="container mx-auto px-4">
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground text-center mb-8 sm:mb-10">
-            Tech <span className="text-accent">Stack</span>
-          </h2>
-          
-          <TechStack />
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   )
 }

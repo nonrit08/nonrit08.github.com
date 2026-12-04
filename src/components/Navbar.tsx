@@ -1,17 +1,23 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { useLang } from '@/context/LanguageContext'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
+  const { lang, setLang, t } = useLang()
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setScrolled(window.scrollY > 50)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  const items: [string, string][] = [
+    ['experience', t.nav.experience],
+    ['skills', t.nav.skills],
+    ['education', t.nav.education],
+  ]
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
@@ -22,16 +28,33 @@ export default function Navbar() {
           <a href="#hero" className="text-2xl font-bold text-accent">
             Portfolio
           </a>
-          <div className="hidden md:flex space-x-8">
-            {['About', 'Skills', 'Projects', 'Contact'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="text-foreground-secondary hover:text-accent transition-colors"
-              >
-                {item}
-              </a>
-            ))}
+          <div className="flex items-center gap-6">
+            <div className="hidden md:flex space-x-6">
+              {items.map(([id, label]) => (
+                <a
+                  key={id}
+                  href={`#${id}`}
+                  className="text-foreground-secondary hover:text-accent transition-colors"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+            <div className="flex rounded-full border border-border overflow-hidden text-sm" role="group" aria-label="Language">
+              {(['th', 'en'] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  onClick={() => setLang(l)}
+                  aria-pressed={lang === l}
+                  className={`px-3 py-1 transition-colors ${
+                    lang === l ? 'bg-accent text-background font-semibold' : 'text-foreground-secondary hover:text-accent'
+                  }`}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
