@@ -62,8 +62,8 @@ export const content: Record<Lang, Content> = {
   en: {
     nav: { experience: 'Experience', skills: 'Skills', education: 'Education' },
     hero: {
-      role: 'Ruby Developer (Backend)',
-      tagline: 'Backend-focused Ruby Developer building web applications with Ruby on Rails and PostgreSQL.',
+      role: 'Full-Stack Developer',
+      tagline: 'Full-Stack Developer building web applications with Ruby on Rails and PostgreSQL.',
       stats: ['7+ years of experience', 'Ruby on Rails · PostgreSQL'],
       ctaPrimary: 'View experience', ctaSecondary: 'Contact',
     },
@@ -129,8 +129,8 @@ export const content: Record<Lang, Content> = {
   th: {
     nav: { experience: 'ประสบการณ์', skills: 'ทักษะ', education: 'การศึกษา' },
     hero: {
-      role: 'Ruby Developer (Backend)',
-      tagline: 'Ruby Developer สาย Backend พัฒนา Web Application ด้วย Ruby on Rails และ PostgreSQL',
+      role: 'Full-Stack Developer',
+      tagline: 'Full-Stack Developer พัฒนา Web Application ด้วย Ruby on Rails และ PostgreSQL',
       stats: ['ประสบการณ์กว่า 7 ปี', 'Ruby on Rails · PostgreSQL'],
       ctaPrimary: 'ดูประสบการณ์', ctaSecondary: 'ติดต่อ',
     },
